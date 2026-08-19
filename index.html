@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexsim Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ERROR BANNER -->
+  <div id="error-banner" class="error-banner hidden">
+    <span id="error-message"></span>
+    <button id="error-dismiss" aria-label="Dismiss">&#x2715;</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="#F97316"/>
+          <path d="M8 20L14 10L18 16L22 12L26 20H8Z" fill="white" opacity="0.9"/>
+          <circle cx="22" cy="12" r="2.5" fill="white"/>
+        </svg>
+        <span class="logo-text">Nexsim Dashboard</span>
+      </div>
+    </div>
+    <div class="header-center">
+      <label class="date-label" for="ref-date">Data as of</label>
+      <div class="date-picker-wrap">
+        <input type="date" id="ref-date" class="date-picker" />
+        <button class="cal-trigger" id="cal-trigger" aria-label="Open calendar" title="Open calendar">
+          <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 8h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6 1v4M14 1v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="6.5"  cy="12" r="1" fill="currentColor"/>
+            <circle cx="10"   cy="12" r="1" fill="currentColor"/>
+            <circle cx="13.5" cy="12" r="1" fill="currentColor"/>
+            <circle cx="6.5"  cy="15.5" r="1" fill="currentColor"/>
+            <circle cx="10"   cy="15.5" r="1" fill="currentColor"/>
+          </svg>
+        </button>
+        <!-- CUSTOM CALENDAR POPUP -->
+        <div class="cal-popup hidden" id="cal-popup" role="dialog" aria-label="Date picker calendar">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="cal-prev" aria-label="Previous month">&#8249;</button>
+            <div class="cal-month-year">
+              <span id="cal-month-label"></span>
+              <span id="cal-year-label"></span>
+            </div>
+            <button class="cal-nav-btn" id="cal-next" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Su</span><span>Mo</span><span>Tu</span>
+            <span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="cal-days" id="cal-days"></div>
+          <div class="cal-footer">
+            <button class="cal-today-btn" id="cal-goto-latest">Latest Date</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <button class="btn btn-primary" id="btn-dashboard">Dashboard</button>
+      <button class="btn btn-secondary" id="btn-wallet">Wallet Summary</button>
+      <button class="btn btn-secondary" id="btn-csv">Download CSV</button>
+    </nav>
+    <div class="header-user">
+      <span class="user-avatar">NA</span>
+      <span class="user-name">Nexsim Admin</span>
+      <a href="#" class="logout-link" id="logout-link">Logout</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- KPI CARDS -->
+    <section class="kpi-row" id="kpi-row">
+      <div class="kpi-card kpi-dark" id="kpi-today">
+        <div class="kpi-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="kpi-label">Today Performance</div>
+        <div class="kpi-primary"><span class="kpi-num" id="kpi-today-orders">0</span> <span class="kpi-unit">Orders</span></div>
+        <div class="kpi-secondary" id="kpi-today-rev">&#8377;0</div>
+      </div>
+      <div class="kpi-card kpi-white" id="kpi-mtd">
+        <div class="kpi-icon kpi-icon-orange">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="kpi-label" id="kpi-mtd-label">MTD</div>
+        <div class="kpi-primary"><span class="kpi-num" id="kpi-mtd-orders">0</span></div>
+        <div class="kpi-secondary" id="kpi-mtd-rev">&#8377;0</div>
+      </div>
+      <div class="kpi-card kpi-white" id="kpi-prev-same">
+        <div class="kpi-icon kpi-icon-orange">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="kpi-label">Prev Month (Same Day)</div>
+        <div class="kpi-primary"><span class="kpi-num" id="kpi-prev-same-orders">0</span></div>
+        <div class="kpi-secondary" id="kpi-prev-same-rev">&#8377;0</div>
+      </div>
+      <div class="kpi-card kpi-white" id="kpi-prev-month">
+        <div class="kpi-icon kpi-icon-orange">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 19V6l12-3v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="kpi-label">Prev Month</div>
+        <div class="kpi-primary"><span class="kpi-num" id="kpi-prev-month-orders">0</span></div>
+        <div class="kpi-secondary" id="kpi-prev-month-rev">&#8377;0</div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD + TOP DESTINATIONS -->
+    <section class="mid-row">
+      <!-- LEADERBOARD -->
+      <div class="leaderboard-card" id="leaderboard-card">
+        <div class="card-header">
+          <svg class="card-header-icon" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <h2 class="card-title">Daily Leaderboard</h2>
+        </div>
+        <div class="table-wrapper">
+          <table class="leaderboard-table" id="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>SALES_R</th>
+                <th>#DAY</th>
+                <th>#MTD</th>
+                <th>MTD REV</th>
+                <th>ARPU</th>
+                <th>TARGET</th>
+                <th>#PV_MONTH</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr class="skeleton-row"><td colspan="8"><div class="skeleton-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skeleton-line"></div></td></tr>
+              <tr class="skeleton-row"><td colspan="8"><div class="skeleton-line"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TOP DESTINATIONS -->
+      <div class="destinations-card" id="destinations-card">
+        <div class="card-header destinations-header">
+          <svg class="card-header-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+          <h2 class="card-title card-title-light">Top Destinations</h2>
+        </div>
+        <div id="destinations-list" class="destinations-list">
+          <div class="skeleton-dest"></div>
+          <div class="skeleton-dest"></div>
+          <div class="skeleton-dest"></div>
+          <div class="skeleton-dest"></div>
+          <div class="skeleton-dest"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts-row">
+      <div class="chart-card">
+        <div class="card-header">
+          <svg class="card-header-icon" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 class="card-title">Daily Summary</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="daily-chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="card-header">
+          <svg class="card-header-icon" viewBox="0 0 24 24" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 class="card-title">Monthly Summary</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="monthly-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- WALLET SUMMARY MODAL -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" id="wallet-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Wallet Summary</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <div class="wallet-row">
+          <span class="wallet-label">MTD Revenue</span>
+          <span class="wallet-value" id="w-mtd-rev">&#8377;&#8212;</span>
+        </div>
+        <div class="wallet-row">
+          <span class="wallet-label">Today's Revenue</span>
+          <span class="wallet-value" id="w-today-rev">&#8377;&#8212;</span>
+        </div>
+        <div class="wallet-row">
+          <span class="wallet-label">Prev Month Revenue</span>
+          <span class="wallet-value" id="w-prev-rev">&#8377;&#8212;</span>
+        </div>
+        <div class="wallet-divider"></div>
+        <div class="wallet-row">
+          <span class="wallet-label">MTD Orders</span>
+          <span class="wallet-value" id="w-mtd-orders">&#8212;</span>
+        </div>
+        <div class="wallet-row">
+          <span class="wallet-label">Today's Orders</span>
+          <span class="wallet-value" id="w-today-orders">&#8212;</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
